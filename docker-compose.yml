@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    image: kuheli7/node-mongo-devops:1.0
+    ports:
+      - "3001:3000"   # host port 3001 -> container port 3000
+    environment:
+      MONGO_URL: mongodb://mongo:27017/notesdb
+      PORT: "3000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [app-net]
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD","mongosh","--quiet","--eval","db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    networks: [app-net]
+
+# The app reaches the database by its service name on this bridge.
+networks:
+  app-net:
+    driver: bridge
+
+# The named volume keeps notes when the MongoDB container is replaced.
+volumes:
+  mongo-data:
