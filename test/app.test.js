@@ -43,5 +43,7 @@ test('the home page serves the board as HTML', async () => {
   const response = await fetch(base + '/');
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /text\/html/);
-  assert.match(await response.text(), /Campus Notes Board/);
+  const html = await response.text();
+  assert.match(html, /Campus Notes Board/);
+  assert.match(html, /Served by container:/);
 });

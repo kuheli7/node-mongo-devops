@@ -1,3 +1,4 @@
+const os = require('node:os');
 const express = require('express');
 const { version } = require('../package.json');
 
@@ -40,6 +41,7 @@ function createApp(store) {
 <textarea id="text" name="text" maxlength="200" required></textarea>
 <button type="submit">Post note</button></form>
 <h2>Recent notes</h2>${items ? `<ul>${items}</ul>` : `<p>${up ? 'No notes yet.' : 'Notes unavailable.'}</p>`}
+<footer><small>Served by container: ${escapeText(os.hostname())} · Total notes: ${notes.length}</small></footer>
 </main></body></html>`);
   }));
 
